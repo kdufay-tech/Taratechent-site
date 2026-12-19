@@ -10,7 +10,7 @@ Status vocabulary: NOT RUN (default), PASS, FAIL, BLOCKED (reason required), N/A
 |---|---|---|---|---|
 | TSB-01–05 | N/A | No Supabase project, database, views or tenants | — | N/A |
 | TSB-06 | N/A | No payments or entitlements | — | N/A |
-| TSB-07 | Yes | No secrets in the shipped folder; GitHub push protection | C-01, C-11 | NOT RUN |
+| TSB-07 | Yes | No secrets in the shipped folder; GitHub push protection | C-01 (PASS), C-11 | NOT RUN (C-11 open) |
 | TSB-08 | N/A | No authentication | — | N/A |
 | TSB-09 | N/A | No storage buckets | — | N/A |
 | TSB-10 | N/A | No server input; client accepts no user input (S-05) | C-05 | NOT RUN |
@@ -32,17 +32,17 @@ Status vocabulary: NOT RUN (default), PASS, FAIL, BLOCKED (reason required), N/A
 
 | ID | Owner | Setup | Action | Expected | Actual | Evidence | Status | Blocks launch |
 |---|---|---|---|---|---|---|---|---|
-| C-01 | Claude | Repo at release commit | `grep -rEi "service_role|sk_live|sk_test|whsec_|api[_-]?key|secret|token" chosen/ --exclude-dir=docs` | No matches | | | NOT RUN | Yes (TSB-07, 14) |
+| C-01 | Claude | Repo at release commit | `grep -rEi "service_role|sk_live|sk_test|whsec_|api[_-]?key|secret|token" chosen/ --exclude-dir=docs` | No matches | No matches (grep over chosen/ excluding docs and binary asset folders) | `grep -rEin` output: NO MATCHES · commit ee20ae5 · local workspace · 2026-12-19 | PASS
 | C-02 | Claude | Live URL | `curl -sI http://chosen.taratechent.com` then https | 301 to https; `strict-transport-security` present | | | NOT RUN | Yes (TSB-12) |
 | C-03 | Claude | Live URL | `curl -sI https://chosen.taratechent.com/` | CSP, `x-frame-options: DENY`, `x-content-type-options: nosniff`, `referrer-policy: no-referrer`, `permissions-policy` exactly as in netlify.toml | | | NOT RUN | Yes (TSB-12) |
-| C-04 | Claude | Headless browser | Load page, start journey, record every request host | Only `chosen.taratechent.com` | | | NOT RUN | No |
-| C-05 | Claude | Source | Review every `innerHTML` use | Only fixed constants are written | | | NOT RUN | No |
+| C-04 | Claude | Headless browser | Load page, start journey, record every request host | Only `chosen.taratechent.com` | Only localhost:8765 requested in headless Chrome (page load + colour change); live check still to run | Playwright request log `hosts {localhost:8765}`, 0 console errors · commit ee20ae5 · local · 2026-12-19 | NOT RUN
+| C-05 | Claude | Source | Review every `innerHTML` use | Only fixed constants are written | No `innerHTML` in app.js; pills built with `textContent` | `grep -n innerHTML app.js` → NONE · commit ee20ae5 · 2026-12-19 | PASS
 | C-06 | Kiszo / Claude | Installed app, then a new version deployed | Check Cache Storage after update | One cache named with the new version | | | NOT RUN | No |
 | C-07 | Claude | After deploy | SHA-256 of live `index.html`, `sw.js` vs commit | Identical | | | NOT RUN | No |
 | C-08 | Kiszo | iPhone and Android | Install from Safari / Chrome, open offline (airplane mode), read footer version, run 10-min session | Version matches release; works offline; session ends on its own | | | NOT RUN | Yes (TSB-14) |
 | C-09 | Claude | Live page | Find wellbeing notice | Present | | | NOT RUN | No |
 | C-10 | Claude | Live page | Find Awakening the Empaths credit | Present | | | NOT RUN | No |
 | C-11 | Kiszo | GitHub and Netlify account settings | Confirm 2FA on both; GitHub secret push protection on for the repo | All on | | | NOT RUN | Yes (TSB-07) |
-| C-12 | Claude | Repo | Recompute SHA-256 of every vendored font, image and MP3 | Matches Supply Chain.md | | | NOT RUN | No |
+| C-12 | Claude | Repo | Recompute SHA-256 of every vendored font, image and MP3 | Matches Supply Chain.md | 28 assets hashed | `docs/security/asset-hashes.txt` written at commit ee20ae5 (baseline); re-verify at each release | NOT RUN
 | C-13 | Claude | Live page | Find "no data collected" statement | Present | | | NOT RUN | No |
 | C-14 | Claude | Supply Chain.md | Extension register row present for tools used | Present with versions | | | NOT RUN | No |
