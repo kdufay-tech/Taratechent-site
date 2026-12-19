@@ -1,6 +1,6 @@
 'use strict';
 {
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const T = [
   {n:'Belonging',c:'Coral',f:'#F0997B',m:'#D85A30',rgb:'216,90,48',r:146.83,p:['1 Never belonged','2 Misunderstood by family','16 Lonely in a crowd'],a:'I was never meant to blend in. I was meant to be awake.',b:'Breathe in coral warmth. Breathe out the need to be understood by everyone.'},
   {n:'Wounds',c:'Amber',f:'#EF9F27',m:'#BA7517',rgb:'239,159,39',r:164.81,p:['3 Betrayed','4 Inherited pain','5 Survived darkness','9 Tears at night','12 Lost everything'],a:'What broke me also built me. The cycle ends with me.',b:'Breathe in strength. Breathe out what was never yours to carry.'},
@@ -175,9 +175,30 @@ function phase(k) {
     if (k === 2) { windG.gain.linearRampToValueAtTime(.015, t + 6); windF.frequency.linearRampToValueAtTime(350, t + 6); }
   }
 }
-async function breathe(n, id) { for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { phase(k); for (let s = ph[k][1]; s > 0; s--) { $('h2').textContent = s; await wait(1000, id); } } }
+let breaths = 0;
+function strip(k, c) {
+  document.querySelectorAll('.bp').forEach((p, j) => {
+    p.classList.toggle('on', j === k);
+    p.querySelectorAll('i').forEach((d, m) => {
+      d.classList.toggle('done', j < k || (j === k && m < c - 1));
+      d.classList.toggle('now', j === k && m === c - 1);
+    });
+  });
+}
+function tickSound() { if (!ac || !ambOn) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = T[cur].r * 6; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.012, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(g); g.connect(amb); o.start(t); o.stop(t + .55); }
+async function breathe(n, id) {
+  $('bstrip').classList.add('live');
+  for (let i = 0; i < n; i++) {
+    breaths++; $('bcount').textContent = 'Breath ' + breaths;
+    for (let k = 0; k < 3; k++) {
+      phase(k);
+      for (let c = 1; c <= ph[k][1]; c++) { $('h2').textContent = c; $('h2').classList.add('big'); strip(k, c); if (c > 1) tickSound(); await wait(1000, id); }
+    }
+  }
+}
 function resetHub(txt, sub) {
-  $('h1').textContent = txt || 'Breathe'; $('h2').textContent = sub || 'in 4 · hold 4 · out 6';
+  $('h1').textContent = txt || 'Breathe'; $('h2').textContent = sub === undefined ? 'in 4 · hold 4 · out 6' : sub; $('h2').classList.remove('big');
+  $('bstrip').classList.remove('live'); strip(-1, 0);
   $('hub').style.transform = 'translate(-50%,-50%) scale(1)'; $('tint').style.opacity = 0;
   if (ac && ambOn) windG.gain.setTargetAtTime(.02, ac.currentTime, 1);
 }
@@ -200,7 +221,7 @@ setInterval(tick, 1000);
 function stopAll() {
   run++; mode = null;
   if (src) { try { src.stop(); } catch (e) {} src = null; }
-  duck(false); resetHub(); $('jbtn').textContent = 'Begin';
+  duck(false); resetHub(); $('jbtn').textContent = 'Begin'; $('clock').textContent = fmt(+$('len').value * 60); $('prog').style.width = '0';
   if (wl) { wl.release().catch(() => {}); wl = null; }
 }
 function finish() { if (!ac) return; master.gain.setTargetAtTime(0, ac.currentTime, 2.5); setTimeout(() => { ambient(false); if (ac) master.gain.setTargetAtTime(vol, ac.currentTime + .1, .5); }, 10000); }
@@ -222,7 +243,7 @@ async function rest(sec, id, i) {
 }
 async function journey() {
   if (mode === 'journey') { stopAll(); finish(); caption('Session ended. Press begin to start again from the top.'); $('clock').textContent = fmt(+$('len').value * 60); return; }
-  stopAll(); const id = run; mode = 'journey'; $('jbtn').textContent = 'End session';
+  stopAll(); breaths = 0; $('bcount').textContent = ''; const id = run; mode = 'journey'; $('jbtn').textContent = 'End session';
   init(); await ac.resume(); master.gain.setTargetAtTime(vol, ac.currentTime, .3); ambient(true);
   try { if (navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); } catch (e) {}
   await load(); if (id !== run) return;
@@ -245,14 +266,14 @@ async function journey() {
     const left = target - (performance.now() - t0) / 1000;
     if (left > 0) { resetHub('Stillness', ''); caption('Stay as long as you like in this light.'); await wait(left * 1000, id); }
     $('prog').style.width = '100%'; $('clock').textContent = 'Complete';
-    finish(); stopAll(); resetHub('Complete', (target / 60) + ' minutes');
+    finish(); stopAll(); resetHub('Complete', (target / 60) + ' minutes'); $('clock').textContent = 'Complete'; $('prog').style.width = '100%';
     caption('Session complete. This isn’t the end of your story. It’s your activation.');
     $('jbtn').textContent = 'Begin again';
   } catch (e) { if (e !== STOP) throw e; }
 }
 async function freeBreath() {
   if (mode === 'breath') { stopAll(); return; }
-  stopAll(); const id = run; mode = 'breath'; caption(T[cur].b);
+  stopAll(); breaths = 0; const id = run; mode = 'breath'; caption(T[cur].b);
   try { for (;;) await breathe(3, id); } catch (e) { if (e !== STOP) throw e; }
 }
 function manualSel(i) { if (mode === 'journey') stopAll(); sel(i); caption(T[i].a); }

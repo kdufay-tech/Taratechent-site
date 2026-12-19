@@ -1,5 +1,5 @@
 /* Chosen service worker. Bump VERSION on every release (matches app.js). */
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const KILL = false; /* set true and deploy to clear all caches on every installed copy (takedown) */
 const CACHE = 'chosen-' + VERSION;
 const ASSETS = [
