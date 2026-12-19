@@ -16,8 +16,9 @@ Filled in when the assets are added (Build stage). Columns: path · source · li
 | Path | Source | Licence | Version | SHA-256 |
 |---|---|---|---|---|
 | `audio/*.mp3` (12 files) | Generated 2026-12-19 with ElevenLabs, model eleven_v4, voice "Serena — Calm Meditation & Sleep Voice" (library voice) | Per the ElevenLabs plan's commercial-use terms; plan to be confirmed by owner | — | listed in `docs/security/asset-hashes.txt` |
-| fonts | to be added | SIL OFL 1.1 | — | — |
-| background images | to be added | — | — | — |
+| `fonts/*.woff2` (7 files: Barlow Condensed 500/600, Cormorant Garamond 400/500/400-italic, Jost 400/500, latin subset) | npm `@fontsource/barlow-condensed`, `@fontsource/cormorant-garamond`, `@fontsource/jost` | SIL OFL 1.1 (package.json `license`) | 5.3.1 each | listed in `docs/security/asset-hashes.txt` |
+| `img/{coral,amber,teal,violet,blue}.jpg` | Generated 2026-12-19 with ElevenLabs, model gpt-image-2.5-sunburst, 1024×1536, re-encoded to JPEG q80. Original AI artwork, no real people or brands | Per the ElevenLabs plan's terms for generated images; plan to be confirmed by owner | — | listed in `docs/security/asset-hashes.txt` |
+| `icons/*.png` | Drawn in-house (Python/Pillow) | TáraDome Technologies | — | listed in `docs/security/asset-hashes.txt` |
 
 ## 3. Signing keys and secrets
 

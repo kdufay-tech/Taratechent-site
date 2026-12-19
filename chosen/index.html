@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chosen · a five-color meditation</title>
+<meta name="description" content="A guided 10, 20 or 30 minute audio-visual meditation built around five colors. No sign-in, no data collected. By TáraDome Technologies.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chosen">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="bgs" aria-hidden="true">
+  <div class="bg on" data-i="0"></div><div class="bg" data-i="1"></div><div class="bg" data-i="2"></div><div class="bg" data-i="3"></div><div class="bg" data-i="4"></div>
+  <div class="shade"></div><div class="lines"></div>
+</div>
+
+<header class="top">
+  <div class="brand"><span class="mark">Chosen</span><span class="sub">a five-color meditation</span></div>
+  <div id="clock" class="clock">30:00</div>
+</header>
+
+<main class="stage">
+  <div class="dial" id="dial">
+    <div class="glass" data-i="0"></div><div class="glass" data-i="1"></div><div class="glass" data-i="2"></div><div class="glass" data-i="3"></div><div class="glass" data-i="4"></div>
+    <svg class="over" id="over" viewBox="0 0 1000 1000" aria-hidden="true">
+      <g id="parts"></g><g id="rips"></g><g id="edges"></g><g id="labels"></g>
+      <g id="marker"><polygon points="500,0 486,-26 514,-26" transform="translate(0,22)" fill="#fff"/></g>
+    </svg>
+    <button class="hub" id="hub" aria-label="Breathe"><span class="tint" id="tint"></span><span class="h1" id="h1">Begin</span><span class="h2" id="h2">tap to start</span></button>
+  </div>
+  <p id="cap" class="cap" aria-live="polite">Put on headphones, settle in, and press begin. The voice will lead you around the dial.</p>
+  <div class="bar"><div id="prog"></div></div>
+</main>
+
+<nav class="ctl">
+  <button class="btn main" id="jbtn">Begin</button>
+  <label class="len">Length
+    <select id="len"><option value="10">10 min</option><option value="20">20 min</option><option value="30" selected>30 min</option></select>
+  </label>
+  <button class="btn" id="nbtn" aria-pressed="true">Voice on</button>
+  <button class="btn" id="sbtn" aria-pressed="false">Sound on</button>
+  <button class="btn sq" id="prev" aria-label="Previous color">‹</button>
+  <button class="btn sq" id="next" aria-label="Next color">›</button>
+  <label class="vol">Volume <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"></label>
+</nav>
+
+<section class="info">
+  <div id="panel" class="panel"><div id="pname" class="pname"></div><div id="pts" class="pts"></div><div id="aff" class="aff"></div></div>
+  <div id="install" class="install" hidden></div>
+  <footer>
+    <p>Tap a color to rest there, or tap the center to breathe on your own: in for 4, hold for 4, out for 6. Sessions end on their own.</p>
+    <p><strong>Your privacy:</strong> no sign-in, no tracking, nothing collected. Everything runs on your phone.</p>
+    <p><strong>Care note:</strong> this is a meditation, not therapy or medical care. If you are in crisis or thinking about harming yourself, call your local emergency number now (911 in the US, 112 in Nigeria) or reach a crisis line such as 988 in the US.</p>
+    <p>The “17 things about being chosen” list is from the Awakening the Empaths video and is used with credit. Meditation text and audio by TáraDome Technologies; narration voice Serena, made with ElevenLabs; images are original AI-generated artwork.</p>
+    <p class="ver">Chosen <span id="ver"></span> · © 2026 TáraDome Technologies, a DBA of TáraDome Entertainment Group LLC</p>
+  </footer>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
