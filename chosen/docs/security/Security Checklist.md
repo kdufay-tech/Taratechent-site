@@ -46,3 +46,12 @@ Status vocabulary: NOT RUN (default), PASS, FAIL, BLOCKED (reason required), N/A
 | C-12 | Claude | Repo | Recompute SHA-256 of every vendored font, image and MP3 | Matches Supply Chain.md | 28 assets hashed | `docs/security/asset-hashes.txt` written at commit ee20ae5 (baseline); re-verify at each release | NOT RUN
 | C-13 | Claude | Live page | Find "no data collected" statement | Present | | | NOT RUN | No |
 | C-14 | Claude | Supply Chain.md | Extension register row present for tools used | Present with versions | | | NOT RUN | No |
+
+## Release log
+
+| Date | Version | Commit | Environment | Deploy | Notes |
+|---|---|---|---|---|---|
+| 2026-12-19 | 1.0.0 | f792018 | Netlify project `taradome-chosen`, locked behind Netlify team login | 6b26f82379b9f1ecd13dec55 (ready) | First upload; not public |
+| 2026-12-19 | 1.0.1 | aafec50 | Same, still locked | 6b26f886ebba98516a7d6c12 (ready) | Breath counter. `curl -sI https://taradome-chosen.netlify.app/` → `401 Unauthorized`, HSTS present (Netlify). C-01 NO MATCHES, C-05 NONE, C-12 hashes OK re-run at aafec50 |
+
+G1 still open: C-02, C-03, C-04, C-07, C-09, C-10, C-13 need the public URL; C-08 (on-device) and C-11 (2FA / push protection) need the owner.
